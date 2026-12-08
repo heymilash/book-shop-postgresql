@@ -1241,6 +1241,22 @@ ALTER TABLE ONLY public.payments
 -- Name: SCHEMA public; Type: ACL; Schema: -; Owner: pg_database_owner
 --
 
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_roles WHERE rolname = 'book_shop_inventory_managers'
+    ) THEN
+        CREATE ROLE book_shop_inventory_managers NOLOGIN;
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_roles WHERE rolname = 'book_shop_sellers'
+    ) THEN
+        CREATE ROLE book_shop_sellers NOLOGIN;
+    END IF;
+END;
+$$;
+
 GRANT USAGE ON SCHEMA public TO book_shop_inventory_managers;
 GRANT USAGE ON SCHEMA public TO book_shop_sellers;
 
